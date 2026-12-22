@@ -1,0 +1,423 @@
+<?xml version="1.0"?>
+<robot name="smart_venlo_greenhouse">
+  <!-- Compiled standalone URDF for Smart Multi-Span Venlo Glass Greenhouse (12.0m x 8.0m x 4.35m) -->
+
+  <link name="world"/>
+  <joint name="world_to_base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 -0.0200" rpy="0 0 0"/>
+      <mass value="28000.0000"/>
+      <inertia ixx="176820.000000" ixy="0.0" ixz="0.0" iyy="376553.333333" iyz="0.0" izz="552953.333333"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/foundation.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/foundation.stl"/></geometry></collision>
+  </link>
+
+  <link name="steel_structure_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 2.2000" rpy="0 0 0"/>
+      <mass value="3200.0000"/>
+      <inertia ixx="22976.666667" ixy="0.0" ixz="0.0" iyy="44736.666667" iyz="0.0" izz="57621.333333"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/steel_structure.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/steel_structure.stl"/></geometry></collision>
+  </link>
+  <joint name="base_to_steel_structure_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="steel_structure_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="glass_envelope_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 2.3000" rpy="0 0 0"/>
+      <mass value="1650.0000"/>
+      <inertia ixx="11055.343750" ixy="0.0" ixz="0.0" iyy="22055.343750" iyz="0.0" izz="28600.000000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/glass_envelope.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/glass_envelope.stl"/></geometry></collision>
+  </link>
+  <joint name="steel_to_glass_envelope_joint" type="fixed">
+    <parent link="steel_structure_link"/>
+    <child link="glass_envelope_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="cultivation_benches_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.4500" rpy="0 0 0"/>
+      <mass value="680.0000"/>
+      <inertia ixx="2897.508333" ixy="0.0" ixz="0.0" iyy="5707.608333" iyz="0.0" izz="8523.233333"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/cultivation_benches.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/cultivation_benches.stl"/></geometry></collision>
+  </link>
+  <joint name="base_to_cultivation_benches_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="cultivation_benches_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="crops_and_lights_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 1.7500" rpy="0 0 0"/>
+      <mass value="420.0000"/>
+      <inertia ixx="1916.600000" ixy="0.0" ixz="0.0" iyy="3701.600000" iyz="0.0" izz="5215.000000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/crops_and_lights.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/crops_and_lights.stl"/></geometry></collision>
+  </link>
+  <joint name="benches_to_crops_and_lights_joint" type="fixed">
+    <parent link="cultivation_benches_link"/>
+    <child link="crops_and_lights_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="fertigation_station_link">
+    <inertial>
+      <origin xyz="5.4000 0.0000 1.0500" rpy="0 0 0"/>
+      <mass value="240.0000"/>
+      <inertia ixx="139.400000" ixy="0.0" ixz="0.0" iyy="104.400000" iyz="0.0" izz="67.400000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/fertigation_station.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/fertigation_station.stl"/></geometry></collision>
+  </link>
+  <joint name="base_to_fertigation_station_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="fertigation_station_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="roof_vent_left_outer_link">
+    <inertial>
+      <origin xyz="0.0000 0.5000 -0.2750" rpy="0 0 0"/>
+      <mass value="42.0000"/>
+      <inertia ixx="4.561200" ixy="0.0" ixz="0.0" iyy="122.675000" iyz="0.0" izz="127.211000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/roof_vent_pos.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/roof_vent_pos.stl"/></geometry></collision>
+  </link>
+  <joint name="roof_vent_left_outer_joint" type="revolute">
+    <parent link="steel_structure_link"/>
+    <child link="roof_vent_left_outer_link"/>
+    <origin xyz="0.0 -3.00 4.35" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.65" effort="600.0" velocity="0.18"/>
+    <dynamics damping="18.0" friction="4.0"/>
+  </joint>
+
+  <link name="roof_vent_left_inner_link">
+    <inertial>
+      <origin xyz="0.0000 -0.5000 -0.2750" rpy="0 0 0"/>
+      <mass value="42.0000"/>
+      <inertia ixx="4.561200" ixy="0.0" ixz="0.0" iyy="122.675000" iyz="0.0" izz="127.211000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/roof_vent_neg.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/roof_vent_neg.stl"/></geometry></collision>
+  </link>
+  <joint name="roof_vent_left_inner_joint" type="revolute">
+    <parent link="steel_structure_link"/>
+    <child link="roof_vent_left_inner_link"/>
+    <origin xyz="0.0 -1.00 4.35" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="0.65" effort="600.0" velocity="0.18"/>
+    <dynamics damping="18.0" friction="4.0"/>
+  </joint>
+
+  <link name="roof_vent_right_inner_link">
+    <inertial>
+      <origin xyz="0.0000 0.5000 -0.2750" rpy="0 0 0"/>
+      <mass value="42.0000"/>
+      <inertia ixx="4.561200" ixy="0.0" ixz="0.0" iyy="122.675000" iyz="0.0" izz="127.211000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/roof_vent_pos.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/roof_vent_pos.stl"/></geometry></collision>
+  </link>
+  <joint name="roof_vent_right_inner_joint" type="revolute">
+    <parent link="steel_structure_link"/>
+    <child link="roof_vent_right_inner_link"/>
+    <origin xyz="0.0 1.00 4.35" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.65" effort="600.0" velocity="0.18"/>
+    <dynamics damping="18.0" friction="4.0"/>
+  </joint>
+
+  <link name="roof_vent_right_outer_link">
+    <inertial>
+      <origin xyz="0.0000 -0.5000 -0.2750" rpy="0 0 0"/>
+      <mass value="42.0000"/>
+      <inertia ixx="4.561200" ixy="0.0" ixz="0.0" iyy="122.675000" iyz="0.0" izz="127.211000"/>
+    </inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/roof_vent_neg.dae"/></geometry></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/roof_vent_neg.stl"/></geometry></collision>
+  </link>
+  <joint name="roof_vent_right_outer_joint" type="revolute">
+    <parent link="steel_structure_link"/>
+    <child link="roof_vent_right_outer_link"/>
+    <origin xyz="0.0 3.00 4.35" rpy="0 0 0"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="0.65" effort="600.0" velocity="0.18"/>
+    <dynamics damping="18.0" friction="4.0"/>
+  </joint>
+
+  <link name="shading_left_base_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="14.0000"/>
+      <inertia ixx="1.912517" ixy="0.0" ixz="0.0" iyy="160.252517" iyz="0.0" izz="162.162933"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/shading_panel.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/shading_panel.stl"/></geometry></collision>
+  </link>
+  <joint name="shading_left_base_joint" type="fixed">
+    <parent link="steel_structure_link"/>
+    <child link="shading_left_base_link"/>
+    <origin xyz="0.0 -3.28 3.35" rpy="0 0 0"/>
+  </joint>
+
+  <link name="shading_left_mid_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="14.0000"/>
+      <inertia ixx="1.912517" ixy="0.0" ixz="0.0" iyy="160.252517" iyz="0.0" izz="162.162933"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/shading_panel.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/shading_panel.stl"/></geometry></collision>
+  </link>
+  <joint name="shading_left_mid_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="shading_left_mid_link"/>
+    <origin xyz="0.0 -3.28 3.375" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.26" effort="250.0" velocity="0.25"/>
+    <mimic joint="shading_screen_left_joint" multiplier="0.5" offset="0.0"/>
+    <dynamics damping="8.0" friction="2.0"/>
+  </joint>
+
+  <link name="shading_screen_left_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="16.0000"/>
+      <inertia ixx="2.185733" ixy="0.0" ixz="0.0" iyy="183.145733" iyz="0.0" izz="185.329067"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/shading_panel.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/shading_panel.stl"/></geometry></collision>
+  </link>
+  <joint name="shading_screen_left_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="shading_screen_left_link"/>
+    <origin xyz="0.0 -3.28 3.40" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="2.52" effort="400.0" velocity="0.35"/>
+    <dynamics damping="10.0" friction="3.0"/>
+  </joint>
+
+  <link name="shading_right_base_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="14.0000"/>
+      <inertia ixx="1.912517" ixy="0.0" ixz="0.0" iyy="160.252517" iyz="0.0" izz="162.162933"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/shading_panel.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/shading_panel.stl"/></geometry></collision>
+  </link>
+  <joint name="shading_right_base_joint" type="fixed">
+    <parent link="steel_structure_link"/>
+    <child link="shading_right_base_link"/>
+    <origin xyz="0.0 3.28 3.35" rpy="0 0 0"/>
+  </joint>
+
+  <link name="shading_right_mid_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="14.0000"/>
+      <inertia ixx="1.912517" ixy="0.0" ixz="0.0" iyy="160.252517" iyz="0.0" izz="162.162933"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/shading_panel.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/shading_panel.stl"/></geometry></collision>
+  </link>
+  <joint name="shading_right_mid_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="shading_right_mid_link"/>
+    <origin xyz="0.0 3.28 3.375" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="1.26" effort="250.0" velocity="0.25"/>
+    <mimic joint="shading_screen_right_joint" multiplier="0.5" offset="0.0"/>
+    <dynamics damping="8.0" friction="2.0"/>
+  </joint>
+
+  <link name="shading_screen_right_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="16.0000"/>
+      <inertia ixx="2.185733" ixy="0.0" ixz="0.0" iyy="183.145733" iyz="0.0" izz="185.329067"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/shading_panel.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/shading_panel.stl"/></geometry></collision>
+  </link>
+  <joint name="shading_screen_right_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="shading_screen_right_link"/>
+    <origin xyz="0.0 3.28 3.40" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="2.52" effort="400.0" velocity="0.35"/>
+    <dynamics damping="10.0" friction="3.0"/>
+  </joint>
+
+  <link name="irrigation_gantry_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 -0.0800" rpy="0 0 0"/>
+      <mass value="85.0000"/>
+      <inertia ixx="407.620333" ixy="0.0" ixz="0.0" iyy="2.269500" iyz="0.0" izz="408.614833"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/irrigation_gantry.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/irrigation_gantry.stl"/></geometry></collision>
+  </link>
+  <joint name="irrigation_gantry_x_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="irrigation_gantry_link"/>
+    <origin xyz="0.0 0.0 2.86" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-5.10" upper="5.10" effort="800.0" velocity="0.60"/>
+    <dynamics damping="25.0" friction="8.0"/>
+  </joint>
+
+  <link name="inspection_carriage_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 -0.0200" rpy="0 0 0"/>
+      <mass value="8.5000"/>
+      <inertia ixx="0.132600" ixy="0.0" ixz="0.0" iyy="0.096333" iyz="0.0" izz="0.147333"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/inspection_carriage.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/inspection_carriage.stl"/></geometry></collision>
+  </link>
+  <joint name="inspection_carriage_y_joint" type="prismatic">
+    <parent link="irrigation_gantry_link"/>
+    <child link="inspection_carriage_link"/>
+    <origin xyz="0.0 0.0 -0.16" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.30" upper="3.30" effort="200.0" velocity="0.80"/>
+    <dynamics damping="6.0" friction="1.5"/>
+  </joint>
+
+  <link name="inspection_camera_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 -0.1200" rpy="0 0 0"/>
+      <mass value="1.8000"/>
+      <inertia ixx="0.013500" ixy="0.0" ixz="0.0" iyy="0.014640" iyz="0.0" izz="0.010860"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/inspection_camera.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/inspection_camera.stl"/></geometry></collision>
+  </link>
+  <joint name="inspection_camera_pan_joint" type="revolute">
+    <parent link="inspection_carriage_link"/>
+    <child link="inspection_camera_link"/>
+    <origin xyz="0.0 0.0 -0.13" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="25.0" velocity="1.80"/>
+    <dynamics damping="0.8" friction="0.15"/>
+  </joint>
+
+  <link name="inspection_camera_optical_frame"/>
+  <joint name="inspection_camera_optical_joint" type="fixed">
+    <parent link="inspection_camera_link"/>
+    <child link="inspection_camera_optical_frame"/>
+    <origin xyz="0.0 0.0 -0.22" rpy="3.1416 0.0 -1.5708"/>
+  </joint>
+
+  <link name="exhaust_fan_left_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="12.5000"/>
+      <inertia ixx="1.562500" ixy="0.0" ixz="0.0" iyy="0.796250" iyz="0.0" izz="0.796250"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/fan_rotor.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/fan_rotor.stl"/></geometry></collision>
+  </link>
+  <joint name="exhaust_fan_left_joint" type="continuous">
+    <parent link="steel_structure_link"/>
+    <child link="exhaust_fan_left_link"/>
+    <origin xyz="6.12 -2.20 1.65" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="120.0" velocity="45.0"/>
+    <dynamics damping="0.6" friction="0.1"/>
+  </joint>
+
+  <link name="exhaust_fan_right_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="12.5000"/>
+      <inertia ixx="1.562500" ixy="0.0" ixz="0.0" iyy="0.796250" iyz="0.0" izz="0.796250"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/fan_rotor.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/fan_rotor.stl"/></geometry></collision>
+  </link>
+  <joint name="exhaust_fan_right_joint" type="continuous">
+    <parent link="steel_structure_link"/>
+    <child link="exhaust_fan_right_link"/>
+    <origin xyz="6.12 2.20 1.65" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="120.0" velocity="45.0"/>
+    <dynamics damping="0.6" friction="0.1"/>
+  </joint>
+
+  <link name="front_door_left_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 1.2000" rpy="0 0 0"/>
+      <mass value="34.0000"/>
+      <inertia ixx="18.823533" ixy="0.0" ixz="0.0" iyy="16.330200" iyz="0.0" izz="2.513733"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/sliding_door.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/sliding_door.stl"/></geometry></collision>
+  </link>
+  <joint name="front_door_left_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="front_door_left_link"/>
+    <origin xyz="-6.08 -0.47 0.025" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.92" effort="300.0" velocity="0.55"/>
+    <dynamics damping="12.0" friction="3.5"/>
+  </joint>
+
+  <link name="front_door_right_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 1.2000" rpy="0 0 0"/>
+      <mass value="34.0000"/>
+      <inertia ixx="18.823533" ixy="0.0" ixz="0.0" iyy="16.330200" iyz="0.0" izz="2.513733"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/sliding_door.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/sliding_door.stl"/></geometry></collision>
+  </link>
+  <joint name="front_door_right_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="front_door_right_link"/>
+    <origin xyz="-6.08 0.47 0.025" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.92" effort="300.0" velocity="0.55"/>
+    <dynamics damping="12.0" friction="3.5"/>
+  </joint>
+
+  <link name="anemometer_link">
+    <inertial>
+      <origin xyz="0.0000 0.0000 0.0000" rpy="0 0 0"/>
+      <mass value="0.4500"/>
+      <inertia ixx="0.003885" ixy="0.0" ixz="0.0" iyy="0.003885" iyz="0.0" izz="0.007290"/>
+    </inertial>
+    <visual><geometry><mesh filename="../meshes/visual/anemometer.dae"/></geometry></visual>
+    <collision><geometry><mesh filename="../meshes/collision/anemometer.stl"/></geometry></collision>
+  </link>
+  <joint name="anemometer_joint" type="continuous">
+    <parent link="steel_structure_link"/>
+    <child link="anemometer_link"/>
+    <origin xyz="-5.70 -3.70 5.14" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="2.0" velocity="60.0"/>
+    <dynamics damping="0.02" friction="0.005"/>
+  </joint>
+</robot>

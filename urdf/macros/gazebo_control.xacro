@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="greenhouse_gazebo_plugins">
+    <!-- Static concrete foundation anchored to world -->
+    <gazebo reference="base_link">
+      <mu1>0.90</mu1>
+      <mu2>0.90</mu2>
+    </gazebo>
+
+    <gazebo reference="glass_envelope_link">
+      <visual>
+        <transparency>0.72</transparency>
+      </visual>
+    </gazebo>
+
+    <gazebo reference="roof_vent_left_outer_link">
+      <visual><transparency>0.64</transparency></visual>
+    </gazebo>
+    <gazebo reference="roof_vent_left_inner_link">
+      <visual><transparency>0.64</transparency></visual>
+    </gazebo>
+    <gazebo reference="roof_vent_right_inner_link">
+      <visual><transparency>0.64</transparency></visual>
+    </gazebo>
+    <gazebo reference="roof_vent_right_outer_link">
+      <visual><transparency>0.64</transparency></visual>
+    </gazebo>
+
+    <!-- Downward-looking RGB-D / Crop Phenotyping Camera on Inspection Gimbal -->
+    <gazebo reference="inspection_camera_link">
+      <sensor name="crop_phenotyping_rgbd" type="rgbd_camera">
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <visualize>true</visualize>
+        <topic>greenhouse/inspection_camera</topic>
+        <camera>
+          <horizontal_fov>1.0472</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.10</near>
+            <far>15.0</far>
+          </clip>
+        </camera>
+      </sensor>
+    </gazebo>
+
+    <!-- ros2_control hardware interface for all actuated greenhouse mechanisms -->
+    <ros2_control name="SmartVenloGreenhouseControl" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+
+      <!-- 4 Motorized Venlo Roof Vents -->
+      <joint name="roof_vent_left_outer_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">0.65</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="roof_vent_left_inner_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">0.65</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="roof_vent_right_inner_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">0.65</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="roof_vent_right_outer_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">0.65</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+
+      <!-- 2 Telescoping Thermal/Shading Curtain Drives -->
+      <joint name="shading_screen_left_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">2.52</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="shading_screen_right_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">2.52</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+
+      <!-- 3-DOF Overhead Irrigation & Inspection Gantry -->
+      <joint name="irrigation_gantry_x_joint">
+        <command_interface name="position"><param name="min">-5.10</param><param name="max">5.10</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="inspection_carriage_y_joint">
+        <command_interface name="position"><param name="min">-3.30</param><param name="max">3.30</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="inspection_camera_pan_joint">
+        <command_interface name="position"><param name="min">-3.1416</param><param name="max">3.1416</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+
+      <!-- Twin Rear Exhaust Fans (Velocity Control) -->
+      <joint name="exhaust_fan_left_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="exhaust_fan_right_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+
+      <!-- Front Double Sliding Glass Doors -->
+      <joint name="front_door_left_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">0.92</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+      <joint name="front_door_right_joint">
+        <command_interface name="position"><param name="min">0.0</param><param name="max">0.92</param></command_interface>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+
+      <!-- Roof Anemometer (Passive / Velocity Driven) -->
+      <joint name="anemometer_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/><state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find smart_venlo_greenhouse_description)/config/greenhouse_controllers.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+</robot>

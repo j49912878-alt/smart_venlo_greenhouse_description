@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <contributor><authoring_tool>Smart Venlo Greenhouse Procedural Generator</authoring_tool></contributor>
+    <created>2026-12-22T00:00:00Z</created>
+    <modified>2026-12-22T00:00:00Z</modified>
+    <unit name="meter" meter="1.0"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="vent_glass_effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <ambient><color>0.2380 0.3045 0.3395 1</color></ambient>
+            <diffuse><color>0.6800 0.8700 0.9700 0.3600</color></diffuse>
+            <specular><color>0.9200 0.9800 1.0000 1</color></specular>
+            <shininess><float>96.0</float></shininess>
+            <transparent opaque="A_ONE"><color>1 1 1 1</color></transparent>
+            <transparency><float>0.360</float></transparency>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="aluminum_frame_effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <ambient><color>0.2975 0.3045 0.3115 1</color></ambient>
+            <diffuse><color>0.8500 0.8700 0.8900 1.0000</color></diffuse>
+            <specular><color>0.6500 0.6800 0.7200 1</color></specular>
+            <shininess><float>64.0</float></shininess>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="dark_steel_effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <ambient><color>0.0700 0.0805 0.0945 1</color></ambient>
+            <diffuse><color>0.2000 0.2300 0.2700 1.0000</color></diffuse>
+            <specular><color>0.4500 0.4500 0.4800 1</color></specular>
+            <shininess><float>40.0</float></shininess>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="vent_glass_mat" name="vent_glass"><instance_effect url="#vent_glass_effect"/></material>
+    <material id="aluminum_frame_mat" name="aluminum_frame"><instance_effect url="#aluminum_frame_effect"/></material>
+    <material id="dark_steel_mat" name="dark_steel"><instance_effect url="#dark_steel_effect"/></material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="roof_vent_pos_mesh" name="roof_vent_pos">
+      <mesh>
+        <source id="roof_vent_pos_mesh-positions">
+          <float_array id="roof_vent_pos_mesh-positions-array" count="288">-2.92000 0.03168 -0.01041 -2.92000 0.96158 -0.52186 2.92000 0.96158 -0.52186 2.92000 0.03168 -0.01041 -2.92000 0.03842 0.00186 2.92000 0.03842 0.00186 2.92000 0.96832 -0.50959 -2.92000 0.96832 -0.50959 -2.96000 0.04629 -0.02196 -2.96000 0.00629 -0.02196 2.96000 0.00629 -0.02196 2.96000 0.04629 -0.02196 -2.96000 0.00629 0.02304 2.96000 0.00629 0.02304 -2.96000 0.04629 0.02304 2.96000 0.04629 0.02304 -2.96000 0.99371 -0.54304 -2.96000 0.95371 -0.54304 2.96000 0.95371 -0.54304 2.96000 0.99371 -0.54304 -2.96000 0.95371 -0.49804 2.96000 0.95371 -0.49804 -2.96000 0.99371 -0.49804 2.96000 0.99371 -0.49804 -2.97600 0.00740 -0.01304 -2.94400 0.00740 -0.01304 -2.94400 0.97236 -0.54376 -2.97600 0.97236 -0.54376 -2.94400 0.02764 0.02376 -2.94400 0.99260 -0.50696 -2.97600 0.02764 0.02376 -2.97600 0.99260 -0.50696 -2.01600 0.00740 -0.01304 -1.98400 0.00740 -0.01304 -1.98400 0.97236 -0.54376 -2.01600 0.97236 -0.54376 -1.98400 0.02764 0.02376 -1.98400 0.99260 -0.50696 -2.01600 0.02764 0.02376 -2.01600 0.99260 -0.50696 -1.01600 0.00740 -0.01304 -0.98400 0.00740 -0.01304 -0.98400 0.97236 -0.54376 -1.01600 0.97236 -0.54376 -0.98400 0.02764 0.02376 -0.98400 0.99260 -0.50696 -1.01600 0.02764 0.02376 -1.01600 0.99260 -0.50696 -0.01600 0.00740 -0.01304 0.01600 0.00740 -0.01304 0.01600 0.97236 -0.54376 -0.01600 0.97236 -0.54376 0.01600 0.02764 0.02376 0.01600 0.99260 -0.50696 -0.01600 0.02764 0.02376 -0.01600 0.99260 -0.50696 0.98400 0.00740 -0.01304 1.01600 0.00740 -0.01304 1.01600 0.97236 -0.54376 0.98400 0.97236 -0.54376 1.01600 0.02764 0.02376 1.01600 0.99260 -0.50696 0.98400 0.02764 0.02376 0.98400 0.99260 -0.50696 1.98400 0.00740 -0.01304 2.01600 0.00740 -0.01304 2.01600 0.97236 -0.54376 1.98400 0.97236 -0.54376 2.01600 0.02764 0.02376 2.01600 0.99260 -0.50696 1.98400 0.02764 0.02376 1.98400 0.99260 -0.50696 2.94400 0.00740 -0.01304 2.97600 0.00740 -0.01304 2.97600 0.97236 -0.54376 2.94400 0.97236 -0.54376 2.97600 0.02764 0.02376 2.97600 0.99260 -0.50696 2.94400 0.02764 0.02376 2.94400 0.99260 -0.50696 -1.78900 0.91240 -0.50960 -1.81100 0.91240 -0.50960 -1.81100 0.79240 -0.72960 -1.78900 0.79240 -0.72960 -1.81100 0.89308 -0.49907 -1.81100 0.77308 -0.71907 -1.78900 0.89308 -0.49907 -1.78900 0.77308 -0.71907 1.81100 0.91240 -0.50960 1.78900 0.91240 -0.50960 1.78900 0.79240 -0.72960 1.81100 0.79240 -0.72960 1.78900 0.89308 -0.49907 1.78900 0.77308 -0.71907 1.81100 0.89308 -0.49907 1.81100 0.77308 -0.71907</float_array>
+          <technique_common>
+            <accessor source="#roof_vent_pos_mesh-positions-array" count="96" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="roof_vent_pos_mesh-normals">
+          <float_array id="roof_vent_pos_mesh-normals-array" count="42">0.0000 -0.4819 -0.8762 -0.0000 0.4819 0.8762 0.0000 -0.8762 0.4819 0.0000 0.8762 -0.4819 -1.0000 0.0000 0.0000 1.0000 0.0000 0.0000 0.0000 0.0000 1.0000 0.0000 1.0000 0.0000 0.0000 0.0000 -1.0000 0.0000 -1.0000 0.0000 0.0000 -0.8779 0.4789 0.0000 0.8779 -0.4789 0.0000 -0.4789 -0.8779 0.0000 0.4789 0.8779</float_array>
+          <technique_common>
+            <accessor source="#roof_vent_pos_mesh-normals-array" count="14" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="roof_vent_pos_mesh-uvs">
+          <float_array id="roof_vent_pos_mesh-uvs-array" count="70">0.0000 0.0000 0.5306 0.0000 0.5306 2.9200 0.0000 2.9200 2.9200 0.0000 2.9200 0.5306 0.0000 0.5306 2.9200 0.0070 0.0000 0.0070 0.0070 0.0000 0.0070 0.5306 0.5306 0.0070 0.0200 0.0000 0.0200 2.9600 0.0000 2.9600 0.0225 0.0000 0.0225 2.9600 0.0225 0.0200 0.0000 0.0200 0.0200 0.0225 0.0000 0.0225 0.0160 0.0000 0.0160 0.5506 0.0000 0.5506 0.0210 0.0000 0.0210 0.5506 0.0210 0.0160 0.0000 0.0160 0.0160 0.0210 0.0000 0.0210 0.0110 0.0000 0.0110 0.1253 0.0000 0.1253 0.0110 0.0110 0.0000 0.0110</float_array>
+          <technique_common>
+            <accessor source="#roof_vent_pos_mesh-uvs-array" count="35" stride="2">
+              <param name="S" type="float"/><param name="T" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="roof_vent_pos_mesh-vertices"><input semantic="POSITION" source="#roof_vent_pos_mesh-positions"/></vertices>
+        <triangles material="vent_glass_sym" count="12">
+          <input semantic="VERTEX" source="#roof_vent_pos_mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#roof_vent_pos_mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#roof_vent_pos_mesh-uvs" offset="2" set="0"/>
+          <p>0 0 0 1 0 1 2 0 2 0 0 0 2 0 2 3 0 3 4 1 0 5 1 4 6 1 5 4 1 0 6 1 5 7 1 6 0 2 0 3 2 4 5 2 7 0 2 0 5 2 7 4 2 8 2 3 0 1 3 4 7 3 7 2 3 0 7 3 7 6 3 8 0 4 0 4 4 9 7 4 10 0 4 0 7 4 10 1 4 6 3 5 0 2 5 1 6 5 11 3 5 0 6 5 11 5 5 8</p>
+        </triangles>
+        <triangles material="aluminum_frame_sym" count="108">
+          <input semantic="VERTEX" source="#roof_vent_pos_mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#roof_vent_pos_mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#roof_vent_pos_mesh-uvs" offset="2" set="0"/>
+          <p>8 6 0 9 6 12 10 6 13 8 6 0 10 6 13 11 6 14 9 7 0 12 7 15 13 7 16 9 7 0 13 7 16 10 7 14 12 8 0 14 8 12 15 8 13 12 8 0 15 8 13 13 8 14 14 9 0 8 9 15 11 9 16 14 9 0 11 9 16 15 9 14 8 5 0 14 5 15 12 5 17 8 5 0 12 5 17 9 5 18 11 4 0 10 4 12 13 4 19 11 4 0 13 4 19 15 4 20 16 6 0 17 6 12 18 6 13 16 6 0 18 6 13 19 6 14 17 7 0 20 7 15 21 7 16 17 7 0 21 7 16 18 7 14 20 8 0 22 8 12 23 8 13 20 8 0 23 8 13 21 8 14 22 9 0 16 9 15 19 9 16 22 9 0 19 9 16 23 9 14 16 5 0 22 5 15 20 5 17 16 5 0 20 5 17 17 5 18 19 4 0 18 4 12 21 4 19 19 4 0 21 4 19 23 4 20 24 1 0 25 1 21 26 1 22 24 1 0 26 1 22 27 1 23 25 4 0 28 4 24 29 4 25 25 4 0 29 4 25 26 4 23 28 0 0 30 0 21 31 0 22 28 0 0 31 0 22 29 0 23 30 5 0 24 5 24 27 5 25 30 5 0 27 5 25 31 5 23 24 3 0 30 3 24 28 3 26 24 3 0 28 3 26 25 3 27 27 2 0 26 2 21 29 2 28 27 2 0 29 2 28 31 2 29 32 1 0 33 1 21 34 1 22 32 1 0 34 1 22 35 1 23 33 4 0 36 4 24 37 4 25 33 4 0 37 4 25 34 4 23 36 0 0 38 0 21 39 0 22 36 0 0 39 0 22 37 0 23 38 5 0 32 5 24 35 5 25 38 5 0 35 5 25 39 5 23 32 3 0 38 3 24 36 3 26 32 3 0 36 3 26 33 3 27 35 2 0 34 2 21 37 2 28 35 2 0 37 2 28 39 2 29 40 1 0 41 1 21 42 1 22 40 1 0 42 1 22 43 1 23 41 4 0 44 4 24 45 4 25 41 4 0 45 4 25 42 4 23 44 0 0 46 0 21 47 0 22 44 0 0 47 0 22 45 0 23 46 5 0 40 5 24 43 5 25 46 5 0 43 5 25 47 5 23 40 3 0 46 3 24 44 3 26 40 3 0 44 3 26 41 3 27 43 2 0 42 2 21 45 2 28 43 2 0 45 2 28 47 2 29 48 1 0 49 1 21 50 1 22 48 1 0 50 1 22 51 1 23 49 4 0 52 4 24 53 4 25 49 4 0 53 4 25 50 4 23 52 0 0 54 0 21 55 0 22 52 0 0 55 0 22 53 0 23 54 5 0 48 5 24 51 5 25 54 5 0 51 5 25 55 5 23 48 3 0 54 3 24 52 3 26 48 3 0 52 3 26 49 3 27 51 2 0 50 2 21 53 2 28 51 2 0 53 2 28 55 2 29 56 1 0 57 1 21 58 1 22 56 1 0 58 1 22 59 1 23 57 4 0 60 4 24 61 4 25 57 4 0 61 4 25 58 4 23 60 0 0 62 0 21 63 0 22 60 0 0 63 0 22 61 0 23 62 5 0 56 5 24 59 5 25 62 5 0 59 5 25 63 5 23 56 3 0 62 3 24 60 3 26 56 3 0 60 3 26 57 3 27 59 2 0 58 2 21 61 2 28 59 2 0 61 2 28 63 2 29 64 1 0 65 1 21 66 1 22 64 1 0 66 1 22 67 1 23 65 4 0 68 4 24 69 4 25 65 4 0 69 4 25 66 4 23 68 0 0 70 0 21 71 0 22 68 0 0 71 0 22 69 0 23 70 5 0 64 5 24 67 5 25 70 5 0 67 5 25 71 5 23 64 3 0 70 3 24 68 3 26 64 3 0 68 3 26 65 3 27 67 2 0 66 2 21 69 2 28 67 2 0 69 2 28 71 2 29 72 1 0 73 1 21 74 1 22 72 1 0 74 1 22 75 1 23 73 4 0 76 4 24 77 4 25 73 4 0 77 4 25 74 4 23 76 0 0 78 0 21 79 0 22 76 0 0 79 0 22 77 0 23 78 5 0 72 5 24 75 5 25 78 5 0 75 5 25 79 5 23 72 3 0 78 3 24 76 3 26 72 3 0 76 3 26 73 3 27 75 2 0 74 2 21 77 2 28 75 2 0 77 2 28 79 2 29</p>
+        </triangles>
+        <triangles material="dark_steel_sym" count="24">
+          <input semantic="VERTEX" source="#roof_vent_pos_mesh-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#roof_vent_pos_mesh-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#roof_vent_pos_mesh-uvs" offset="2" set="0"/>
+          <p>80 10 0 81 10 30 82 10 31 80 10 0 82 10 31 83 10 32 81 5 0 84 5 30 85 5 31 81 5 0 85 5 31 82 5 32 84 11 0 86 11 30 87 11 31 84 11 0 87 11 31 85 11 32 86 4 0 80 4 30 83 4 31 86 4 0 83 4 31 87 4 32 80 12 0 86 12 30 84 12 33 80 12 0 84 12 33 81 12 34 83 13 0 82 13 30 85 13 33 83 13 0 85 13 33 87 13 34 88 10 0 89 10 30 90 10 31 88 10 0 90 10 31 91 10 32 89 5 0 92 5 30 93 5 31 89 5 0 93 5 31 90 5 32 92 11 0 94 11 30 95 11 31 92 11 0 95 11 31 93 11 32 94 4 0 88 4 30 91 4 31 94 4 0 91 4 31 95 4 32 88 12 0 94 12 30 92 12 33 88 12 0 92 12 33 89 12 34 91 13 0 90 13 30 93 13 33 91 13 0 93 13 33 95 13 34</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="roof_vent_pos_node" name="roof_vent_pos" type="NODE">
+        <instance_geometry url="#roof_vent_pos_mesh">
+          <bind_material><technique_common>
+            <instance_material symbol="vent_glass_sym" target="#vent_glass_mat"><bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/></instance_material>
+            <instance_material symbol="aluminum_frame_sym" target="#aluminum_frame_mat"><bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/></instance_material>
+            <instance_material symbol="dark_steel_sym" target="#dark_steel_mat"><bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/></instance_material>
+          </technique_common></bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#Scene"/></scene>
+</COLLADA>

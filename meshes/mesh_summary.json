@@ -1,0 +1,242 @@
+{
+  "foundation": {
+    "visual_triangles": 816,
+    "collision_triangles": 72,
+    "bbox_min": [
+      -6.35,
+      -4.35,
+      -0.15
+    ],
+    "bbox_max": [
+      6.35,
+      4.35,
+      0.28
+    ],
+    "dae_bytes": 43982,
+    "stl_bytes": 3684
+  },
+  "steel_structure": {
+    "visual_triangles": 6236,
+    "collision_triangles": 348,
+    "bbox_min": [
+      -6.18,
+      -4.11,
+      0.015
+    ],
+    "bbox_max": [
+      6.3625,
+      4.11,
+      5.1
+    ],
+    "dae_bytes": 317235,
+    "stl_bytes": 17484
+  },
+  "glass_envelope": {
+    "visual_triangles": 352,
+    "collision_triangles": 232,
+    "bbox_min": [
+      -6.007,
+      -4.007,
+      0.3
+    ],
+    "bbox_max": [
+      6.007,
+      4.007,
+      4.3615
+    ],
+    "dae_bytes": 19824,
+    "stl_bytes": 11684
+  },
+  "cultivation_benches": {
+    "visual_triangles": 2048,
+    "collision_triangles": 48,
+    "bbox_min": [
+      -5.0,
+      -3.55,
+      0.0
+    ],
+    "bbox_max": [
+      5.0,
+      3.55,
+      0.866
+    ],
+    "dae_bytes": 99122,
+    "stl_bytes": 2484
+  },
+  "crops_and_lights": {
+    "visual_triangles": 29484,
+    "collision_triangles": 144,
+    "bbox_min": [
+      -4.9,
+      -3.4571,
+      0.805
+    ],
+    "bbox_max": [
+      4.9817,
+      3.455,
+      3.45
+    ],
+    "dae_bytes": 1983899,
+    "stl_bytes": 7284
+  },
+  "fertigation_station": {
+    "visual_triangles": 892,
+    "collision_triangles": 136,
+    "bbox_min": [
+      -0.0926,
+      -3.95,
+      0.01
+    ],
+    "bbox_max": [
+      5.82,
+      1.2,
+      2.42
+    ],
+    "dae_bytes": 58975,
+    "stl_bytes": 6884
+  },
+  "roof_vent_pos": {
+    "visual_triangles": 144,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -2.976,
+      0.0063,
+      -0.7296
+    ],
+    "bbox_max": [
+      2.976,
+      0.9937,
+      0.0238
+    ],
+    "dae_bytes": 12442,
+    "stl_bytes": 684
+  },
+  "roof_vent_neg": {
+    "visual_triangles": 144,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -2.976,
+      -0.9937,
+      -0.7296
+    ],
+    "bbox_max": [
+      2.976,
+      -0.0063,
+      0.0238
+    ],
+    "dae_bytes": 12539,
+    "stl_bytes": 684
+  },
+  "shading_panel": {
+    "visual_triangles": 96,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -5.87,
+      -0.6475,
+      -0.015
+    ],
+    "bbox_max": [
+      5.87,
+      0.6475,
+      0.017
+    ],
+    "dae_bytes": 9633,
+    "stl_bytes": 684
+  },
+  "irrigation_gantry": {
+    "visual_triangles": 1044,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -0.24,
+      -3.8,
+      -0.28
+    ],
+    "bbox_max": [
+      0.24,
+      3.8,
+      0.11
+    ],
+    "dae_bytes": 60027,
+    "stl_bytes": 684
+  },
+  "inspection_carriage": {
+    "visual_triangles": 224,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -0.13,
+      -0.17,
+      -0.13
+    ],
+    "bbox_max": [
+      0.13,
+      0.17,
+      0.12
+    ],
+    "dae_bytes": 17501,
+    "stl_bytes": 684
+  },
+  "inspection_camera": {
+    "visual_triangles": 176,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -0.0925,
+      -0.07,
+      -0.2507
+    ],
+    "bbox_max": [
+      0.0925,
+      0.07,
+      0.0
+    ],
+    "dae_bytes": 15508,
+    "stl_bytes": 684
+  },
+  "fan_rotor": {
+    "visual_triangles": 128,
+    "collision_triangles": 48,
+    "bbox_min": [
+      -0.06,
+      -0.495,
+      -0.4737
+    ],
+    "bbox_max": [
+      0.06,
+      0.495,
+      0.4737
+    ],
+    "dae_bytes": 11544,
+    "stl_bytes": 2484
+  },
+  "sliding_door": {
+    "visual_triangles": 128,
+    "collision_triangles": 12,
+    "bbox_min": [
+      -0.069,
+      -0.47,
+      0.0
+    ],
+    "bbox_max": [
+      0.03,
+      0.47,
+      2.47
+    ],
+    "dae_bytes": 11996,
+    "stl_bytes": 684
+  },
+  "anemometer": {
+    "visual_triangles": 304,
+    "collision_triangles": 40,
+    "bbox_min": [
+      -0.1054,
+      -0.1603,
+      -0.04
+    ],
+    "bbox_max": [
+      0.1804,
+      0.1603,
+      0.052
+    ],
+    "dae_bytes": 22248,
+    "stl_bytes": 2084
+  }
+}

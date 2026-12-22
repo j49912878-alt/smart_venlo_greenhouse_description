@@ -1,0 +1,376 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smart_venlo_greenhouse">
+  <!--
+    Smart Multi-Span Venlo Glass Greenhouse (12.0m x 8.0m x 4.35m)
+    Coordinate Convention: ROS REP-103 (+X length, +Y width, +Z up)
+    Includes:
+      - Concrete foundation slab, perimeter stem-wall curb & drainage grates
+      - 8.0m clear-span hot-dip galvanized steel Venlo Warren lattice trusses & aluminum gutters
+      - Tempered glass walls, gables & 4-peak Venlo roof cladding
+      - 4 raised ebb-and-flow rolling benches with hydroponic lettuce & trellised cherry tomatoes
+      - Full-spectrum horticultural LED grow light arrays & fertigation/IoT PLC control skid
+      - 14 actuated joints + 2 mimic joints:
+          * 4 motorized rack-and-pinion roof vents (revolute)
+          * 2 telescoping 3-tier thermal/shading screens (prismatic + mimic)
+          * 3-DOF overhead rail irrigation boom & multispectral inspection gimbal (prismatic/prismatic/revolute)
+          * 2 rear industrial exhaust fans (continuous)
+          * 2 front double sliding glass doors (prismatic)
+          * 1 roof weather-station anemometer (continuous)
+  -->
+
+  <xacro:arg name="mesh_prefix" default="package://smart_venlo_greenhouse_description/meshes"/>
+  <xacro:arg name="use_gazebo" default="true"/>
+  <xacro:property name="mesh_prefix" value="$(arg mesh_prefix)"/>
+
+  <xacro:include filename="$(find smart_venlo_greenhouse_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find smart_venlo_greenhouse_description)/urdf/macros/inertia_macros.xacro"/>
+  <xacro:include filename="$(find smart_venlo_greenhouse_description)/urdf/macros/gazebo_control.xacro"/>
+
+  <!-- World Anchor -->
+  <link name="world"/>
+  <joint name="world_to_base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 1. Concrete Foundation & Drainage Slab -->
+  <link name="base_link">
+    <xacro:box_inertia m="28000.0" x="12.7" y="8.7" z="0.30" cz="-0.02"/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/visual/foundation.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/collision/foundation.stl"/></geometry>
+    </collision>
+  </link>
+
+  <!-- 2. Clear-Span Galvanized Steel Venlo Frame, Wet-Pads, Fan Shrouds & Gantry Rails -->
+  <link name="steel_structure_link">
+    <xacro:box_inertia m="3200.0" x="12.2" y="8.2" z="4.35" cz="2.20"/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/visual/steel_structure.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/collision/steel_structure.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="base_to_steel_structure_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="steel_structure_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 3. Tempered Glass Envelope (Side Walls, Gables & Fixed Roof Panels) -->
+  <link name="glass_envelope_link">
+    <xacro:box_inertia m="1650.0" x="12.0" y="8.0" z="4.05" cz="2.30"/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/visual/glass_envelope.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/collision/glass_envelope.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="steel_to_glass_envelope_joint" type="fixed">
+    <parent link="steel_structure_link"/>
+    <child link="glass_envelope_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 4. Raised Ebb-and-Flow Rolling Cultivation Benches & Under-Bench Heating Pipes -->
+  <link name="cultivation_benches_link">
+    <xacro:box_inertia m="680.0" x="10.0" y="7.1" z="0.85" cz="0.45"/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/visual/cultivation_benches.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/collision/cultivation_benches.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="base_to_cultivation_benches_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="cultivation_benches_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 5. Hydroponic Lettuce, Trellised Cherry Tomatoes & Horticultural LED Grow Lights -->
+  <link name="crops_and_lights_link">
+    <xacro:box_inertia m="420.0" x="10.0" y="7.0" z="2.40" cz="1.75"/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/visual/crops_and_lights.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/collision/crops_and_lights.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="benches_to_crops_and_lights_joint" type="fixed">
+    <parent link="cultivation_benches_link"/>
+    <child link="crops_and_lights_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 6. Fertigation Skid, Nutrient Tanks A/B, PLC Cabinet & Aspirated Environmental Sensor -->
+  <link name="fertigation_station_link">
+    <xacro:box_inertia m="240.0" x="0.90" y="1.60" z="2.10" cx="5.40" cz="1.05"/>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/visual/fertigation_station.dae"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_prefix}/collision/fertigation_station.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="base_to_fertigation_station_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="fertigation_station_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================================================================== -->
+  <!-- ACTUATED MECHANISM 1: 4 Staggered Venlo Roof Ventilation Windows      -->
+  <!-- ===================================================================== -->
+  <xacro:macro name="roof_vent_unit" params="name ridge_y side_sign">
+    <xacro:property name="mesh_tag" value="${'pos' if side_sign &gt; 0 else 'neg'}"/>
+    <link name="${name}_link">
+      <xacro:box_inertia m="42.0" x="5.92" y="1.14" z="0.06" cy="${side_sign * 0.50}" cz="-0.275"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="${mesh_prefix}/visual/roof_vent_${mesh_tag}.dae"/></geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><mesh filename="${mesh_prefix}/collision/roof_vent_${mesh_tag}.stl"/></geometry>
+      </collision>
+    </link>
+    <joint name="${name}_joint" type="revolute">
+      <parent link="steel_structure_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="0.0 ${ridge_y} 4.35" rpy="0 0 0"/>
+      <axis xyz="${side_sign} 0 0"/>
+      <limit lower="0.0" upper="0.65" effort="600.0" velocity="0.18"/>
+      <dynamics damping="18.0" friction="4.0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:roof_vent_unit name="roof_vent_left_outer"  ridge_y="-3.0" side_sign="1"/>
+  <xacro:roof_vent_unit name="roof_vent_left_inner"  ridge_y="-1.0" side_sign="-1"/>
+  <xacro:roof_vent_unit name="roof_vent_right_inner" ridge_y="1.0"  side_sign="1"/>
+  <xacro:roof_vent_unit name="roof_vent_right_outer" ridge_y="3.0"  side_sign="-1"/>
+
+  <!-- ===================================================================== -->
+  <!-- ACTUATED MECHANISM 2: 3-Tier Telescoping Internal Shading Screens     -->
+  <!-- ===================================================================== -->
+  <xacro:macro name="shading_screen_span" params="side base_y axis_y">
+    <!-- Tier 1: Parked anchor panel -->
+    <link name="shading_${side}_base_link">
+      <xacro:box_inertia m="14.0" x="11.72" y="1.28" z="0.03"/>
+      <visual>
+        <geometry><mesh filename="${mesh_prefix}/visual/shading_panel.dae"/></geometry>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_prefix}/collision/shading_panel.stl"/></geometry>
+      </collision>
+    </link>
+    <joint name="shading_${side}_base_joint" type="fixed">
+      <parent link="steel_structure_link"/>
+      <child link="shading_${side}_base_link"/>
+      <origin xyz="0.0 ${base_y} 3.35" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Tier 2: Mid telescoping panel (mimics lead tier at 0.5x travel) -->
+    <link name="shading_${side}_mid_link">
+      <xacro:box_inertia m="14.0" x="11.72" y="1.28" z="0.03"/>
+      <visual>
+        <geometry><mesh filename="${mesh_prefix}/visual/shading_panel.dae"/></geometry>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_prefix}/collision/shading_panel.stl"/></geometry>
+      </collision>
+    </link>
+    <joint name="shading_${side}_mid_joint" type="prismatic">
+      <parent link="steel_structure_link"/>
+      <child link="shading_${side}_mid_link"/>
+      <origin xyz="0.0 ${base_y} 3.375" rpy="0 0 0"/>
+      <axis xyz="0 ${axis_y} 0"/>
+      <limit lower="0.0" upper="1.26" effort="250.0" velocity="0.25"/>
+      <mimic joint="shading_screen_${side}_joint" multiplier="0.5" offset="0.0"/>
+      <dynamics damping="8.0" friction="2.0"/>
+    </joint>
+
+    <!-- Tier 3: Active motorized lead bar panel -->
+    <link name="shading_screen_${side}_link">
+      <xacro:box_inertia m="16.0" x="11.72" y="1.28" z="0.03"/>
+      <visual>
+        <geometry><mesh filename="${mesh_prefix}/visual/shading_panel.dae"/></geometry>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_prefix}/collision/shading_panel.stl"/></geometry>
+      </collision>
+    </link>
+    <joint name="shading_screen_${side}_joint" type="prismatic">
+      <parent link="steel_structure_link"/>
+      <child link="shading_screen_${side}_link"/>
+      <origin xyz="0.0 ${base_y} 3.40" rpy="0 0 0"/>
+      <axis xyz="0 ${axis_y} 0"/>
+      <limit lower="0.0" upper="2.52" effort="400.0" velocity="0.35"/>
+      <dynamics damping="10.0" friction="3.0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:shading_screen_span side="left"  base_y="-3.28" axis_y="1"/>
+  <xacro:shading_screen_span side="right" base_y="3.28"  axis_y="-1"/>
+
+  <!-- ===================================================================== -->
+  <!-- ACTUATED MECHANISM 3: 3-DOF Overhead Irrigation & Inspection Gantry   -->
+  <!-- ===================================================================== -->
+  <link name="irrigation_gantry_link">
+    <xacro:box_inertia m="85.0" x="0.48" y="7.58" z="0.30" cz="-0.08"/>
+    <visual>
+      <geometry><mesh filename="${mesh_prefix}/visual/irrigation_gantry.dae"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh_prefix}/collision/irrigation_gantry.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="irrigation_gantry_x_joint" type="prismatic">
+    <parent link="steel_structure_link"/>
+    <child link="irrigation_gantry_link"/>
+    <origin xyz="0.0 0.0 2.86" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-5.10" upper="5.10" effort="800.0" velocity="0.60"/>
+    <dynamics damping="25.0" friction="8.0"/>
+  </joint>
+
+  <link name="inspection_carriage_link">
+    <xacro:box_inertia m="8.5" x="0.28" y="0.36" z="0.24" cz="-0.02"/>
+    <visual>
+      <geometry><mesh filename="${mesh_prefix}/visual/inspection_carriage.dae"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh_prefix}/collision/inspection_carriage.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="inspection_carriage_y_joint" type="prismatic">
+    <parent link="irrigation_gantry_link"/>
+    <child link="inspection_carriage_link"/>
+    <origin xyz="0.0 0.0 -0.16" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.30" upper="3.30" effort="200.0" velocity="0.80"/>
+    <dynamics damping="6.0" friction="1.5"/>
+  </joint>
+
+  <link name="inspection_camera_link">
+    <xacro:box_inertia m="1.8" x="0.20" y="0.18" z="0.24" cz="-0.12"/>
+    <visual>
+      <geometry><mesh filename="${mesh_prefix}/visual/inspection_camera.dae"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh_prefix}/collision/inspection_camera.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="inspection_camera_pan_joint" type="revolute">
+    <parent link="inspection_carriage_link"/>
+    <child link="inspection_camera_link"/>
+    <origin xyz="0.0 0.0 -0.13" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="25.0" velocity="1.80"/>
+    <dynamics damping="0.8" friction="0.15"/>
+  </joint>
+
+  <!-- ROS REP-103 Optical Frame for Inspection Camera (+Z pointing downward toward crops) -->
+  <link name="inspection_camera_optical_frame"/>
+  <joint name="inspection_camera_optical_joint" type="fixed">
+    <parent link="inspection_camera_link"/>
+    <child link="inspection_camera_optical_frame"/>
+    <origin xyz="0.0 0.0 -0.22" rpy="3.1416 0.0 -1.5708"/>
+  </joint>
+
+  <!-- ===================================================================== -->
+  <!-- ACTUATED MECHANISM 4: Twin Rear Industrial Exhaust Ventilation Fans   -->
+  <!-- ===================================================================== -->
+  <xacro:macro name="exhaust_fan_unit" params="side fan_y">
+    <link name="exhaust_fan_${side}_link">
+      <xacro:cylinder_inertia m="12.5" r="0.50" h="0.12" axis="x"/>
+      <visual>
+        <geometry><mesh filename="${mesh_prefix}/visual/fan_rotor.dae"/></geometry>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_prefix}/collision/fan_rotor.stl"/></geometry>
+      </collision>
+    </link>
+    <joint name="exhaust_fan_${side}_joint" type="continuous">
+      <parent link="steel_structure_link"/>
+      <child link="exhaust_fan_${side}_link"/>
+      <origin xyz="6.12 ${fan_y} 1.65" rpy="0 0 0"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="120.0" velocity="45.0"/>
+      <dynamics damping="0.6" friction="0.1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:exhaust_fan_unit side="left"  fan_y="-2.20"/>
+  <xacro:exhaust_fan_unit side="right" fan_y="2.20"/>
+
+  <!-- ===================================================================== -->
+  <!-- ACTUATED MECHANISM 5: Front Double Sliding Glass Entrance Doors       -->
+  <!-- ===================================================================== -->
+  <xacro:macro name="sliding_door_unit" params="side door_y axis_y">
+    <link name="front_door_${side}_link">
+      <xacro:box_inertia m="34.0" x="0.06" y="0.94" z="2.40" cz="1.20"/>
+      <visual>
+        <geometry><mesh filename="${mesh_prefix}/visual/sliding_door.dae"/></geometry>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_prefix}/collision/sliding_door.stl"/></geometry>
+      </collision>
+    </link>
+    <joint name="front_door_${side}_joint" type="prismatic">
+      <parent link="steel_structure_link"/>
+      <child link="front_door_${side}_link"/>
+      <origin xyz="-6.08 ${door_y} 0.025" rpy="0 0 0"/>
+      <axis xyz="0 ${axis_y} 0"/>
+      <limit lower="0.0" upper="0.92" effort="300.0" velocity="0.55"/>
+      <dynamics damping="12.0" friction="3.5"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:sliding_door_unit side="left"  door_y="-0.47" axis_y="-1"/>
+  <xacro:sliding_door_unit side="right" door_y="0.47"  axis_y="1"/>
+
+  <!-- ===================================================================== -->
+  <!-- ACTUATED MECHANISM 6: Roof Meteorological Station Anemometer          -->
+  <!-- ===================================================================== -->
+  <link name="anemometer_link">
+    <xacro:cylinder_inertia m="0.45" r="0.18" h="0.08" axis="z"/>
+    <visual>
+      <geometry><mesh filename="${mesh_prefix}/visual/anemometer.dae"/></geometry>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh_prefix}/collision/anemometer.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="anemometer_joint" type="continuous">
+    <parent link="steel_structure_link"/>
+    <child link="anemometer_link"/>
+    <origin xyz="-5.70 -3.70 5.14" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="2.0" velocity="60.0"/>
+    <dynamics damping="0.02" friction="0.005"/>
+  </joint>
+
+  <!-- Gazebo & ros2_control Plugins -->
+  <xacro:if value="$(arg use_gazebo)">
+    <xacro:greenhouse_gazebo_plugins/>
+  </xacro:if>
+</robot>

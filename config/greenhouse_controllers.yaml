@@ -1,0 +1,51 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    climate_actuators_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gantry_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    exhaust_fans_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+climate_actuators_controller:
+  ros__parameters:
+    joints:
+      - roof_vent_left_outer_joint
+      - roof_vent_left_inner_joint
+      - roof_vent_right_inner_joint
+      - roof_vent_right_outer_joint
+      - shading_screen_left_joint
+      - shading_screen_right_joint
+      - front_door_left_joint
+      - front_door_right_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+gantry_controller:
+  ros__parameters:
+    joints:
+      - irrigation_gantry_x_joint
+      - inspection_carriage_y_joint
+      - inspection_camera_pan_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+exhaust_fans_controller:
+  ros__parameters:
+    joints:
+      - exhaust_fan_left_joint
+      - exhaust_fan_right_joint
+      - anemometer_joint
